@@ -1,0 +1,24 @@
+name: security
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Secret scan (Gitleaks)
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.18.4 detect --source /repo -v
+      - name: Dockerfile and workflow scan (Checkov)
+        run: |
+          pipx run checkov==3.2.0 -d . --quiet
+      - name: Build image
+        run: docker build -t demo .
+      - name: Vulnerability scan (Trivy)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: demo
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
