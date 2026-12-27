@@ -35,3 +35,4 @@ A successful build is not automatically a secure image.
 Pin the base image by digest and schedule a weekly scan.
 
 _Built as a learning project with AI assistance._
+![security](https://github.com/ashishenthusiast/devsecops-pipeline/actions/workflows/security.yml/badge.svg)
