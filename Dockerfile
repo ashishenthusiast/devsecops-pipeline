@@ -1,4 +1,5 @@
 FROM python:3.13-alpine
+RUN apk upgrade --no-cache && pip uninstall -y pip
 RUN adduser -D appuser
 COPY app/app.py /app/app.py
 USER appuser
