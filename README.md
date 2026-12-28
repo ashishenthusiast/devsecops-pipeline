@@ -36,3 +36,5 @@ Pin the base image by digest and schedule a weekly scan.
 
 _Built as a learning project with AI assistance._
 ![security](https://github.com/ashishenthusiast/devsecops-pipeline/actions/workflows/security.yml/badge.svg)
+<img width="1905" height="867" alt="image" src="https://github.com/user-attachments/assets/0907d95e-1541-409c-b932-38d1fc45b7c3" />
+
